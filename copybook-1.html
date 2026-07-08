@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人教版PEP四年级上册英语字帖</title>
+<style>
+/* ===== 加载本机舒窈意大利斜体字体 ===== */
+@font-face {
+  font-family: "ShuYaoItalic";
+  src: local("舒窈意大利斜体shuyaoyidalixieti"),
+       url("舒窈意大利斜体.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  background: #f0f2f5;
+  color: #333;
+}
+
+/* ===== 控制面板 ===== */
+#controls {
+  max-width: 900px;
+  margin: 20px auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px 28px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+#controls h1 { font-size: 22px; color: #2c3e50; margin-bottom: 4px; }
+#controls .subtitle { font-size: 13px; color: #888; margin-bottom: 18px; }
+.controls-section { margin-bottom: 16px; }
+.controls-section h3 {
+  font-size: 14px; color: #555; margin-bottom: 8px;
+  border-left: 3px solid #4a90d9; padding-left: 8px;
+}
+.controls-row {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  align-items: center; margin-bottom: 10px;
+}
+.controls-row label {
+  font-size: 13px; color: #555;
+  display: flex; align-items: center; gap: 4px; cursor: pointer;
+}
+.controls-row select {
+  padding: 4px 8px; border: 1px solid #ccc;
+  border-radius: 4px; font-size: 13px;
+}
+.unit-toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+.unit-toggle {
+  padding: 6px 14px; border: 1.5px solid #4a90d9;
+  border-radius: 20px; font-size: 13px; cursor: pointer;
+  user-select: none; transition: all 0.2s;
+  color: #4a90d9; background: #fff;
+}
+.unit-toggle.active { background: #4a90d9; color: #fff; }
+.btn-row { display: flex; gap: 10px; margin-top: 16px; }
+.btn {
+  padding: 8px 24px; border: none; border-radius: 6px;
+  font-size: 14px; cursor: pointer; transition: all 0.2s;
+}
+.btn-primary { background: #4a90d9; color: #fff; }
+.btn-primary:hover { background: #357abd; }
+.btn-secondary { background: #e8e8e8; color: #555; }
+.btn-secondary:hover { background: #d8d8d8; }
+
+/* ===== 打印内容容器 ===== */
+#content {
+  max-width: 900px;
+  margin: 0 auto 40px;
+  background: #fff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+
+/* ===== 单元标题 ===== */
+.unit-header {
+  text-align: center;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #4a90d9;
+}
+.unit-header .unit-num {
+  display: inline-block; background: #4a90d9; color: #fff;
+  padding: 2px 14px; border-radius: 20px; font-size: 13px; margin-bottom: 4px;
+}
+.unit-header h2 { font-size: 20px; color: #2c3e50; margin-bottom: 1px; }
+.unit-header .unit-zh { font-size: 14px; color: #888; }
+
+/* ===== 分类标题 ===== */
+.category-title {
+  font-size: 13px; color: #2c3e50;
+  margin: 12px 0 6px;
+  padding: 2px 10px;
+  background: #eef4fb;
+  border-left: 3px solid #4a90d9;
+  border-radius: 0 4px 4px 0;
+  font-weight: 600;
+}
+
+/* ===== 单词条目（双列网格） ===== */
+.word-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 16px;
+}
+
+.word-entry {
+  margin-bottom: 6px;
+  page-break-inside: avoid;
+}
+
+/* 中文释义（四线格上方） */
+.word-zh {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 2px;
+  line-height: 1.2;
+}
+
+/* 四线格区 */
+.word-lines {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ===== 四线三格（三 zone 构成，清晰分组） ===== */
+.four-line {
+  position: relative;
+  width: 100%;
+  height: 36px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  overflow: visible;
+}
+
+/* 三个格（zone），按字体度量比例分配：0.871 : 1 : 0.891
+   Zone1=cap-x=782  Zone2=x-height=898  Zone3=descender=800 (design units) */
+.four-line .zone-1 { flex: 0.871; }
+.four-line .zone-2 { flex: 1; }
+.four-line .zone-3 { flex: 0.891; }
+
+/* Zone 1（上格）：顶线=细实线，底线=虚线（中间线①） */
+.four-line .zone-1 {
+  border-top: 1px solid #888;
+  border-bottom: 1px dashed #aaa;
+}
+
+/* Zone 2（中格）：底线=虚线（中间线②=基线），浅蓝底色标示书写区 */
+.four-line .zone-2 {
+  border-bottom: 1px dashed #aaa;
+}
+
+/* Zone 3（下格）：底线=细实线 */
+.four-line .zone-3 {
+  border-bottom: 1px solid #888;
+}
+
+/* 描红文字：撑满线格，通过 line-height 精确对齐基线
+   line-height=1.2959=(ascent+descent)/em，使基线恰好落在 Line 3
+   font-size=gridHeight×0.8258，使大写字母顶恰好达到 Line 1 */
+.four-line .word-text {
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  font-family: "ShuYaoItalic", "舒窈意大利斜体shuyaoyidalixieti", "Segoe Script", cursive;
+  font-size: 29.7px;       /* 36px × 0.8258 */
+  line-height: 1.2959;     /* (1854+800)/2048，基线自动落在 Line 3 */
+  z-index: 1;
+  white-space: nowrap;
+  overflow: visible;
+}
+.four-line .word-text.trace { color: #333; }
+
+/* ===== 三列模式 ===== */
+.cols-3 .word-grid { grid-template-columns: 1fr 1fr 1fr; }
+.cols-3 .four-line { height: 32px; margin-bottom: 10px; }
+.cols-3 .four-line .word-text { font-size: 26.4px; }  /* 32px × 0.8258 */
+
+/* ===== 单列模式 ===== */
+.cols-1 .word-grid { grid-template-columns: 1fr; }
+.cols-1 .four-line { height: 40px; margin-bottom: 16px; }
+.cols-1 .four-line .word-text { font-size: 33px; }  /* 40px × 0.8258 */
+
+/* ===== 打印优化 ===== */
+@media print {
+  body { background: #fff; }
+  #controls { display: none !important; }
+  #content {
+    max-width: 100%; margin: 0; padding: 0;
+    box-shadow: none; border-radius: 0;
+  }
+  .unit-section { page-break-before: always; }
+  .unit-section:first-child { page-break-before: avoid; }
+  .word-entry { page-break-inside: avoid; }
+  .category-title { page-break-after: avoid; }
+  @page { size: A4; margin: 10mm 12mm; }
+}
+
+/* ===== 封面 ===== */
+.cover {
+  text-align: center; padding: 80px 20px;
+  page-break-after: always;
+}
+.cover h1 { font-size: 32px; color: #2c3e50; margin-bottom: 8px; }
+.cover .cover-sub { font-size: 18px; color: #666; margin-bottom: 30px; }
+.cover .cover-info { font-size: 14px; color: #999; line-height: 2; }
+.cover .cover-line {
+  width: 200px; height: 3px; background: #4a90d9;
+  margin: 30px auto; border-radius: 2px;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 控制面板 ===== -->
+<div id="controls">
+  <h1>📝 人教版 PEP 四年级上册 · 英语字帖</h1>
+  <p class="subtitle">基于 2024 新版教材 · 四线三格 · 可打印</p>
+
+  <div class="controls-section">
+    <h3>单元选择</h3>
+    <div class="unit-toggles" id="unitToggles"></div>
+  </div>
+
+  <div class="controls-section">
+    <h3>练习设置</h3>
+    <div class="controls-row">
+      <label>列数：
+        <select id="colCount">
+          <option value="1" selected>单列（字大）</option>
+          <option value="2">双列</option>
+          <option value="3">三列（最省纸）</option>
+        </select>
+      </label>
+      <label>每词描红行数：
+        <select id="traceCount">
+          <option value="0">0 行</option>
+          <option value="1" selected>1 行</option>
+          <option value="2">2 行</option>
+        </select>
+      </label>
+      <label>每词空白练习行数：
+        <select id="blankCount">
+          <option value="0" selected>0 行</option>
+          <option value="1">1 行</option>
+          <option value="2">2 行</option>
+          <option value="3">3 行</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="showCover" checked> 显示封面</label>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="doPrint()">🖨️ 打印 / 保存PDF</button>
+    <button class="btn btn-secondary" onclick="regenerate()">🔄 重新生成</button>
+  </div>
+</div>
+
+<!-- ===== 打印内容 ===== -->
+<div id="content"></div>
+
+<script>
+// ===== 词汇数据 =====
+const vocabularyData = [
+  {
+    num: 1, title: "Unit 1 Helping at home", zh: "在家帮忙",
+    categories: [
+      { name: "一、职业类 (Jobs)", words: [
+        { en: "farmer", zh: "农民" }, { en: "nurse", zh: "护士" },
+        { en: "doctor", zh: "医生" }, { en: "office worker", zh: "办公室职员" },
+        { en: "factory worker", zh: "工厂工人" }, { en: "cook", zh: "厨师" },
+        { en: "PE teacher", zh: "体育老师" }, { en: "teacher", zh: "教师" },
+      ]},
+      { name: "二、家务 / 行动类 (Actions)", words: [
+        { en: "do some chores", zh: "做家务" }, { en: "clean the room", zh: "打扫房间" },
+        { en: "sweep the floor", zh: "扫地" }, { en: "cook", zh: "做饭" },
+        { en: "look after", zh: "照顾" }, { en: "make a gift", zh: "制作礼物" },
+        { en: "draw a picture", zh: "画一幅画" }, { en: "sing", zh: "唱歌" },
+        { en: "help", zh: "帮助" },
+      ]},
+      { name: "三、家庭称谓 (Family)", words: [
+        { en: "father", zh: "爸爸" }, { en: "mother", zh: "妈妈" },
+        { en: "sister", zh: "姐妹" }, { en: "baby sister", zh: "婴儿妹妹" },
+        { en: "grandpa", zh: "爷爷" }, { en: "grandma", zh: "奶奶" },
+      ]},
+      { name: "四、形容词 (Adjectives)", words: [
+        { en: "busy", zh: "忙碌的" }, { en: "tired", zh: "疲惫的" },
+        { en: "happy", zh: "开心的" }, { en: "helpful", zh: "乐于助人的" },
+        { en: "great", zh: "伟大的" }, { en: "nice", zh: "好的" },
+        { en: "easy", zh: "容易的" },
+      ]},
+      { name: "五、其他名词 (Nouns)", words: [
+        { en: "family", zh: "家庭" }, { en: "floor", zh: "地板" },
+        { en: "gift", zh: "礼物" }, { en: "picture", zh: "图片" },
+        { en: "chores", zh: "家务活" }, { en: "job", zh: "工作" },
+      ]},
+      { name: "六、语音词汇 ch /tʃ/", words: [
+        { en: "China", zh: "中国" }, { en: "Chinese", zh: "中文" },
+        { en: "chair", zh: "椅子" }, { en: "lunch", zh: "午餐" },
+        { en: "teacher", zh: "老师" }, { en: "child", zh: "孩子" },
+        { en: "kitchen", zh: "厨房" }, { en: "much", zh: "许多" },
+        { en: "peach", zh: "桃子" },
+      ]},
+    ]
+  },
+  {
+    num: 2, title: "Unit 2 My friends", zh: "我的朋友",
+    categories: [
+      { name: "一、外貌描述 (Appearance)", words: [
+        { en: "tall", zh: "高的" }, { en: "strong", zh: "强壮的" },
+        { en: "short", zh: "矮的/短的" }, { en: "thin", zh: "瘦的" },
+        { en: "long hair", zh: "长头发" }, { en: "short hair", zh: "短头发" },
+      ]},
+      { name: "二、性格描述 (Personality)", words: [
+        { en: "kind", zh: "友善的" }, { en: "quiet", zh: "安静的" },
+        { en: "funny", zh: "有趣的" },
+      ]},
+      { name: "三、行动短语 (Actions)", words: [
+        { en: "helps me", zh: "帮助我" }, { en: "makes me smile", zh: "让我笑" },
+        { en: "draws pictures", zh: "画画" },
+      ]},
+      { name: "四、其他核心词", words: [
+        { en: "friend", zh: "朋友" }, { en: "best friend", zh: "最好的朋友" },
+        { en: "his", zh: "他的" }, { en: "her", zh: "她的" },
+        { en: "often", zh: "经常" }, { en: "each other", zh: "互相" },
+      ]},
+      { name: "五、语音词汇 sh /ʃ/", words: [
+        { en: "fish", zh: "鱼" }, { en: "ship", zh: "轮船" },
+        { en: "shop", zh: "商店" }, { en: "share", zh: "分享" },
+        { en: "she", zh: "她" }, { en: "shell", zh: "贝壳" },
+      ]},
+    ]
+  },
+  {
+    num: 3, title: "Unit 3 Places we live in", zh: "我们居住的地方",
+    categories: [
+      { name: "一、社区场所 (Places)", words: [
+        { en: "park", zh: "公园" }, { en: "playground", zh: "操场" },
+        { en: "hospital", zh: "医院" }, { en: "shop", zh: "商店" },
+        { en: "museum", zh: "博物馆" }, { en: "library", zh: "图书馆" },
+        { en: "gym", zh: "体育馆" }, { en: "bus stop", zh: "公交站" },
+        { en: "toilets", zh: "厕所" },
+      ]},
+      { name: "二、日常活动 (Activities)", words: [
+        { en: "take a walk", zh: "散步" }, { en: "go shopping", zh: "购物" },
+        { en: "do sports", zh: "做运动" }, { en: "see a doctor", zh: "看医生" },
+        { en: "play with friends", zh: "和朋友玩" },
+      ]},
+      { name: "三、形容词 (Adjectives)", words: [
+        { en: "friendly", zh: "友好的" }, { en: "nice", zh: "好的" },
+        { en: "beautiful", zh: "美丽的" }, { en: "big", zh: "大的" },
+        { en: "busy", zh: "忙碌的" },
+      ]},
+      { name: "四、其他名词 (Nouns)", words: [
+        { en: "community", zh: "社区" }, { en: "neighbour", zh: "邻居" },
+        { en: "people", zh: "人们" }, { en: "books", zh: "书" },
+      ]},
+      { name: "五、语音词汇 ck /k/", words: [
+        { en: "duck", zh: "鸭子" }, { en: "black", zh: "黑色的" },
+        { en: "back", zh: "后面" }, { en: "sock", zh: "袜子" },
+        { en: "tick", zh: "滴答声" }, { en: "clock", zh: "时钟" },
+        { en: "snack", zh: "小吃" },
+      ]},
+    ]
+  },
+  {
+    num: 4, title: "Unit 4 Helping in the community", zh: "在社区提供帮助",
+    categories: [
+      { name: "一、职业类 (Jobs)", words: [
+        { en: "cleaner", zh: "清洁工" }, { en: "delivery worker", zh: "快递员" },
+        { en: "cook", zh: "厨师" }, { en: "bus driver", zh: "公交车司机" },
+        { en: "police officer", zh: "警察" }, { en: "firefighter", zh: "消防员" },
+        { en: "nurse", zh: "护士" }, { en: "school bus driver", zh: "校车司机" },
+        { en: "teacher", zh: "老师" },
+      ]},
+      { name: "二、社区服务 (Actions)", words: [
+        { en: "make the bed", zh: "铺床" }, { en: "sing old songs", zh: "唱老歌" },
+        { en: "tell a funny story", zh: "讲有趣故事" }, { en: "tell stories", zh: "讲故事" },
+        { en: "clean the room", zh: "打扫房间" }, { en: "draw a picture", zh: "画一幅画" },
+        { en: "sing songs", zh: "唱歌" }, { en: "wash the windows", zh: "擦窗户" },
+        { en: "help others cross the street", zh: "帮人过马路" },
+        { en: "sing for old people", zh: "为老人唱歌" },
+        { en: "tell stories for kids", zh: "为孩子讲故事" },
+      ]},
+      { name: "三、社区场所 (Places)", words: [
+        { en: "community", zh: "社区" }, { en: "old people's home", zh: "养老院" },
+        { en: "kindergarten", zh: "幼儿园" }, { en: "bus stop", zh: "公交车站" },
+        { en: "children's centre", zh: "儿童中心" }, { en: "park", zh: "公园" },
+      ]},
+      { name: "四、形容词 (Adjectives)", words: [
+        { en: "important", zh: "重要的" }, { en: "busy", zh: "忙碌的" },
+        { en: "happy", zh: "快乐的" }, { en: "nice", zh: "好的" },
+        { en: "great", zh: "伟大的" },
+      ]},
+      { name: "五、其他名词 (Nouns)", words: [
+        { en: "neighbour", zh: "邻居" }, { en: "people", zh: "人们" },
+        { en: "students", zh: "学生" }, { en: "child", zh: "孩子" },
+        { en: "children", zh: "儿童" }, { en: "old people", zh: "老人" },
+        { en: "photo", zh: "照片" }, { en: "stories", zh: "故事" },
+        { en: "songs", zh: "歌曲" }, { en: "windows", zh: "窗户" },
+        { en: "street", zh: "街道" },
+      ]},
+      { name: "六、语音词汇 ph /f/", words: [
+        { en: "phone", zh: "电话" }, { en: "photo", zh: "照片" },
+        { en: "Philip", zh: "菲利普" }, { en: "elephant", zh: "大象" },
+      ]},
+    ]
+  },
+  {
+    num: 5, title: "Unit 5 The weather and us", zh: "天气与我们",
+    categories: [
+      { name: "一、天气形容词 (Weather)", words: [
+        { en: "sunny", zh: "晴朗的" }, { en: "windy", zh: "多风的" },
+        { en: "cloudy", zh: "多云的" }, { en: "rainy", zh: "下雨的" },
+        { en: "snowy", zh: "下雪的" }, { en: "hot", zh: "热的" },
+        { en: "warm", zh: "温暖的" }, { en: "cool", zh: "凉爽的" },
+        { en: "cold", zh: "寒冷的" },
+      ]},
+      { name: "二、天气活动 (Activities)", words: [
+        { en: "play basketball", zh: "打篮球" }, { en: "fly a kite", zh: "放风筝" },
+        { en: "see a film", zh: "看电影" }, { en: "make a snowman", zh: "堆雪人" },
+        { en: "do sports", zh: "做运动" }, { en: "stay at home", zh: "待在家" },
+        { en: "wait", zh: "等待" }, { en: "jump in the puddle", zh: "跳进水坑" },
+        { en: "go to the park", zh: "去公园" }, { en: "go to the library", zh: "去图书馆" },
+        { en: "make cards", zh: "做卡片" }, { en: "read books", zh: "读书" },
+        { en: "swim", zh: "游泳" }, { en: "have fun", zh: "玩得开心" },
+      ]},
+      { name: "三、地点名词 (Places)", words: [
+        { en: "park", zh: "公园" }, { en: "library", zh: "图书馆" },
+        { en: "cinema", zh: "电影院" }, { en: "home", zh: "家" },
+        { en: "pool", zh: "游泳池" },
+      ]},
+      { name: "四、形容词 (描述状态)", words: [
+        { en: "thirsty", zh: "渴的" }, { en: "hungry", zh: "饿的" },
+        { en: "thin", zh: "瘦的" }, { en: "favourite", zh: "最喜欢的" },
+        { en: "fun", zh: "有趣的" },
+      ]},
+      { name: "五、其他名词 (Nouns)", words: [
+        { en: "weather", zh: "天气" }, { en: "degrees", zh: "度数" },
+        { en: "lives", zh: "生活" }, { en: "snowman", zh: "雪人" },
+        { en: "kite", zh: "风筝" }, { en: "basketball", zh: "篮球" },
+        { en: "postcard", zh: "明信片" }, { en: "address", zh: "地址" },
+        { en: "gifts", zh: "礼物" }, { en: "friends", zh: "朋友" },
+        { en: "children", zh: "孩子" },
+      ]},
+      { name: "六、城市与国家 (Cities)", words: [
+        { en: "Beijing", zh: "北京" }, { en: "Sydney", zh: "悉尼" },
+        { en: "Singapore", zh: "新加坡" }, { en: "London", zh: "伦敦" },
+        { en: "Toronto", zh: "多伦多" }, { en: "Moscow", zh: "莫斯科" },
+        { en: "Harbin", zh: "哈尔滨" }, { en: "Guilin", zh: "桂林" },
+        { en: "Wuhan", zh: "武汉" }, { en: "Guangzhou", zh: "广州" },
+        { en: "Australia", zh: "澳大利亚" },
+      ]},
+      { name: "七、语音词汇 th /θ/ /ð/", words: [
+        { en: "thank", zh: "感谢" }, { en: "think", zh: "想" },
+        { en: "three", zh: "三" }, { en: "thin", zh: "瘦的" },
+        { en: "thirsty", zh: "渴的" }, { en: "these", zh: "这些" },
+        { en: "there", zh: "那里" }, { en: "them", zh: "他们" },
+        { en: "they", zh: "他们" }, { en: "mother", zh: "母亲" },
+        { en: "father", zh: "父亲" }, { en: "weather", zh: "天气" },
+        { en: "together", zh: "一起" }, { en: "another", zh: "另一个" },
+      ]},
+    ]
+  },
+  {
+    num: 6, title: "Unit 6 Changing for the Seasons", zh: "适应季节变化",
+    categories: [
+      { name: "一、四季 (Seasons)", words: [
+        { en: "spring", zh: "春天" }, { en: "summer", zh: "夏天" },
+        { en: "autumn", zh: "秋天" }, { en: "winter", zh: "冬天" },
+      ]},
+      { name: "二、衣物 (Clothing)", words: [
+        { en: "sweater", zh: "毛衣" }, { en: "coat", zh: "外套" },
+        { en: "socks", zh: "短袜" }, { en: "dress", zh: "连衣裙" },
+        { en: "shirt", zh: "衬衫" }, { en: "jacket", zh: "夹克" },
+        { en: "shorts", zh: "短裤" }, { en: "gloves", zh: "手套" },
+        { en: "T-shirt", zh: "T恤衫" },
+      ]},
+      { name: "三、季节活动 (Activities)", words: [
+        { en: "make a snowman", zh: "堆雪人" }, { en: "fly a kite", zh: "放风筝" },
+        { en: "take a walk", zh: "散步" }, { en: "play games", zh: "玩游戏" },
+        { en: "sing songs", zh: "唱歌" }, { en: "enjoy mooncakes", zh: "吃月饼" },
+        { en: "get together", zh: "聚会" }, { en: "pack", zh: "打包" },
+        { en: "wear", zh: "穿戴" }, { en: "play", zh: "玩耍" },
+        { en: "make", zh: "制作" }, { en: "enjoy", zh: "享受" },
+      ]},
+      { name: "四、形容词 (Adjectives)", words: [
+        { en: "green", zh: "绿色的" }, { en: "blue", zh: "蓝色的" },
+        { en: "orange", zh: "橙色的" }, { en: "white", zh: "白色的" },
+        { en: "full of life", zh: "充满生机" }, { en: "long", zh: "长的" },
+        { en: "warm", zh: "温暖的" }, { en: "hot", zh: "炎热的" },
+        { en: "cool", zh: "凉爽的" }, { en: "cold", zh: "寒冷的" },
+      ]},
+      { name: "五、其他名词 (Nouns)", words: [
+        { en: "seasons", zh: "季节" }, { en: "life", zh: "生活" },
+        { en: "colour", zh: "颜色" }, { en: "leaves", zh: "树叶" },
+        { en: "mooncakes", zh: "月饼" }, { en: "festivals", zh: "节日" },
+        { en: "family", zh: "家庭" }, { en: "friends", zh: "朋友" },
+        { en: "snow", zh: "雪" }, { en: "temperature", zh: "温度" },
+        { en: "students", zh: "学生" }, { en: "trip", zh: "旅行" },
+      ]},
+      { name: "六、语音词汇 wh /w/ /h/", words: [
+        { en: "what", zh: "什么" }, { en: "where", zh: "在哪里" },
+        { en: "which", zh: "哪一个" }, { en: "why", zh: "为什么" },
+        { en: "white", zh: "白色的" }, { en: "who", zh: "谁" },
+        { en: "whose", zh: "谁的" },
+      ]},
+    ]
+  },
+];
+
+// ===== 状态 =====
+let activeUnits = new Set([1,2,3,4,5,6]);
+
+// ===== 初始化单元按钮 =====
+function initUnitToggles() {
+  const container = document.getElementById('unitToggles');
+  container.innerHTML = '';
+  vocabularyData.forEach(unit => {
+    const btn = document.createElement('span');
+    btn.className = 'unit-toggle active';
+    btn.textContent = `Unit ${unit.num} ${unit.zh}`;
+    btn.onclick = () => {
+      if (activeUnits.has(unit.num)) {
+        activeUnits.delete(unit.num);
+        btn.classList.remove('active');
+      } else {
+        activeUnits.add(unit.num);
+        btn.classList.add('active');
+      }
+    };
+    container.appendChild(btn);
+  });
+}
+
+// ===== 生成字帖内容 =====
+function generate() {
+  const content = document.getElementById('content');
+  const traceCount = parseInt(document.getElementById('traceCount').value);
+  const blankCount = parseInt(document.getElementById('blankCount').value);
+  const colCount = parseInt(document.getElementById('colCount').value);
+  const showCover = document.getElementById('showCover').checked;
+
+  content.innerHTML = '';
+  content.className = 'cols-' + colCount;
+
+  // 封面
+  if (showCover) {
+    const cover = document.createElement('div');
+    cover.className = 'cover';
+    let unitList = [...activeUnits].sort((a,b)=>a-b).map(n => `Unit ${n}`).join(' · ');
+    cover.innerHTML = `
+      <h1>英语字帖</h1>
+      <div class="cover-line"></div>
+      <div class="cover-sub">人教版 PEP · 四年级上册</div>
+      <div class="cover-info">
+        2024 新版教材<br>
+        包含单元：${unitList}<br>
+        姓名：______________&nbsp;&nbsp;&nbsp;&nbsp;班级：______________
+      </div>
+    `;
+    content.appendChild(cover);
+  }
+
+  // 各单元
+  vocabularyData.forEach(unit => {
+    if (!activeUnits.has(unit.num)) return;
+
+    const section = document.createElement('div');
+    section.className = 'unit-section';
+
+    // 单元标题
+    const header = document.createElement('div');
+    header.className = 'unit-header';
+    header.innerHTML = `
+      <div class="unit-num">Unit ${unit.num}</div>
+      <h2>${unit.title.replace(/^Unit \d+ /, '')}</h2>
+      <div class="unit-zh">${unit.zh}</div>
+    `;
+    section.appendChild(header);
+
+    // 各分类
+    unit.categories.forEach(cat => {
+      const catTitle = document.createElement('div');
+      catTitle.className = 'category-title';
+      catTitle.textContent = cat.name;
+      section.appendChild(catTitle);
+
+      // 单词网格
+      const grid = document.createElement('div');
+      grid.className = 'word-grid';
+
+      cat.words.forEach(word => {
+        const entry = document.createElement('div');
+        entry.className = 'word-entry';
+
+        // 中文释义（上方）
+        const zhLabel = document.createElement('div');
+        zhLabel.className = 'word-zh';
+        zhLabel.textContent = word.zh;
+        entry.appendChild(zhLabel);
+
+        // 四线格区
+        const lines = document.createElement('div');
+        lines.className = 'word-lines';
+
+        // 创建一组四线三格
+        function makeFourLine(text) {
+          const line = document.createElement('div');
+          line.className = 'four-line';
+          line.innerHTML = '<div class="zone zone-1"></div><div class="zone zone-2"></div><div class="zone zone-3"></div>';
+          if (text) {
+            const t = document.createElement('span');
+            t.className = 'word-text trace';
+            t.textContent = text;
+            line.appendChild(t);
+          }
+          return line;
+        }
+
+        // 描红行
+        for (let i = 0; i < traceCount; i++) {
+          lines.appendChild(makeFourLine(word.en));
+        }
+        // 空白练习行
+        for (let i = 0; i < blankCount; i++) {
+          lines.appendChild(makeFourLine(null));
+        }
+        // 至少要有一行
+        if (traceCount === 0 && blankCount === 0) {
+          lines.appendChild(makeFourLine(null));
+        }
+
+        entry.appendChild(lines);
+        grid.appendChild(entry);
+      });
+
+      section.appendChild(grid);
+    });
+
+    content.appendChild(section);
+  });
+}
+
+function regenerate() { generate(); }
+function doPrint() { window.print(); }
+
+// ===== 启动 =====
+initUnitToggles();
+generate();
+</script>
+
+</body>
+</html>
